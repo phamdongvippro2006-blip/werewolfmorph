@@ -26,8 +26,11 @@ jobs:
           gradle-version: '8.8'
           cache-disabled: true
 
+      - name: Extract mod source
+        run: unzip -q werewolfmod_upgraded_v2.zip
+
       - name: Build mod
-        working-directory: ./werewolfmorph
+        working-directory: ./werewolfmod
         run: gradle build --no-daemon
 
       - name: Upload JAR
